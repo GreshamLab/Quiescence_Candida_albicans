@@ -17,6 +17,11 @@ the dashed line marks WT viability (98.7%). The shaded region marks the 19 strai
 |---|---|---|---|---|
 | (single) | Ranked Day 3 viability of 166 TF KOs + SC5314 | `Supplementary_Figure_23_TFKO_viability_screen.Rmd` | `data/OzanImir_20260310_v1_viability_results.csv` (gating: `data/cytek_gating_OzanImir_20260310_v1.csv`, `data/sample_sheet_vignette_simple.csv`, FCS) | Reproducible |
 
+## Per-event data (in place of the raw FCS files)
+`data/events/<FCS name>.csv.gz` has one row per recorded event, with columns `PI` (YG4-A), `SYTO9` (B7-A) and `population` (`not_Cells`, `Cells_not_single`, `Single_ungated`, `Live_cells`, `Dead_cells` or `Live_and_Dead`, from the saved gatingTemplate in `data/`). Values are raw instrument units, rounded to integers. `data/events/gate_counts.csv` has one row per FCS file: event counts per gate, Live and Dead % of single cells, and viability = Live / (Live + Dead). Both are written by `flow_cytometry_export/export_PI_SYTO9_events.R`; the format is described in [`flow_cytometry_export/README.md`](../flow_cytometry_export/README.md).
+
+All 167 recomputed Live/Dead counts are identical to `data/OzanImir_20260310_v1_viability_results.csv`. These are the same FCS files as the Figure 6 TF KO screen panel.
+
 ## How to run
 From this folder: `Rscript -e 'rmarkdown::render("Supplementary_Figure_23_TFKO_viability_screen.Rmd", output_dir = "output")'`.
 The plot runs from the saved table in `data/`. If the FCS folder `params$fcs_root` exists (default

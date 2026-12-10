@@ -1,0 +1,25 @@
+"state","knockout","replicate","fcs_file","Single_cells","Live_cells","Dead_cells","viability"
+"Exponential","WT",1,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-A1 Well_001.fcs",19369,17574,44,0.997502554205926
+"Exponential","WT",2,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-A2 Well_002.fcs",19286,18506,41,0.997789399902949
+"Exponential","WT",3,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-A3 Well_003.fcs",19339,18663,32,0.99828831238299
+"Exponential","NRG1",1,"Ozan_KO_Validation2_for_Resubmission-Quiescent_Validation-Group_001-B4 Well_003.fcs",14563,14246,263,0.981873320008271
+"Exponential","NRG1",2,"Ozan_KO_Validation2_for_Resubmission-Quiescent_Validation-Group_001-C4 Well_013.fcs",15924,15620,290,0.981772470144563
+"Exponential","NRG1",3,"Ozan_KO_Validation2_for_Resubmission-Quiescent_Validation-Group_001-D4 Well_023.fcs",17359,16988,349,0.979869642960143
+"Exponential","NDT80",1,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-B1 Well_013.fcs",17285,16558,72,0.995670475045099
+"Exponential","NDT80",2,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-B2 Well_014.fcs",16912,10570,58,0.994542717350395
+"Exponential","NDT80",3,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-B3 Well_015.fcs",17191,12950,67,0.994852884689252
+"Exponential","STP4",1,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-B4 Well_016.fcs",18664,8163,35,0.995730666016101
+"Exponential","STP4",2,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-B5 Well_017.fcs",18770,11730,55,0.995333050487908
+"Exponential","STP4",3,"Ozan_KO_Validation2_for_Resubmission2-Copy1-Quiescent_Validation-Group_001-B6 Well_018.fcs",18660,17897,38,0.997881237803178
+"Quiescent","WT",1,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-B2 Well_001.fcs",43175,39822,1411,0.965779836538695
+"Quiescent","WT",2,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-C2 Well_011.fcs",45531,41943,1397,0.967766497461929
+"Quiescent","WT",3,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-D2 Well_021.fcs",43272,40282,1846,0.956181162172427
+"Quiescent","NRG1",1,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-E7 Well_036.fcs",12425,7396,3100,0.704649390243902
+"Quiescent","NRG1",2,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-F7 Well_046.fcs",11262,6143,3087,0.665547128927411
+"Quiescent","NRG1",3,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-G7 Well_056.fcs",6792,3580,1828,0.66198224852071
+"Quiescent","NDT80",1,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-E5 Well_034.fcs",35984,32249,3202,0.90967814730191
+"Quiescent","NDT80",2,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-F5 Well_044.fcs",34839,28572,5512,0.838281891796738
+"Quiescent","NDT80",3,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-G5 Well_054.fcs",40156,33157,4485,0.880851176876893
+"Quiescent","STP4",1,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-E4 Well_033.fcs",42381,38861,3177,0.924425519767829
+"Quiescent","STP4",2,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-F4 Well_043.fcs",41762,37592,3701,0.910372218051486
+"Quiescent","STP4",3,"Ozan_KO_Validation_Day3-Quiescent_Validation-Group_001-G4 Well_053.fcs",42123,37598,3578,0.913104721196814

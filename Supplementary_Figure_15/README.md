@@ -1,6 +1,6 @@
 # Supplementary Figure 15. Validation of PI/SYTO9 staining and flow cytometry to measure viability of proliferative and quiescent cells
 
-**Status:** Image only (raw FCS not distributed); gating documented. The expected-vs-measured viability summary runs from values typed into the Rmd.
+**Status:** Image only (raw FCS not distributed); gating documented. Per-event PI/SYTO9 data and gate counts are in `data/events/`. The saved gatingTemplates do not reproduce the published gate percentages (see "Per-event data"). The expected-vs-measured viability summary runs from values typed into the Rmd.
 
 ![Supplementary Figure 15](Supplementary_Figure_15.png)
 
@@ -20,6 +20,12 @@ media.
 | A–F, left/middle | PI and SYTO9 histograms per sample (A–C proliferative 100/50/0 % alive; D–F quiescent) | `Supplementary_Figure_15_heat_killing_viability_controls.Rmd` (gating section, `eval = FALSE`) | FCS (not distributed); `data/Vignette-Experiment-Details.csv`, `data/Vignette-Experiment-Markers.csv`, `data/cytek_gating_OzanImir_20250918_v2.csv` | Image only (raw FCS not distributed); gating documented |
 | A–F, right | Gated PI × SYTO9 scatter with Live_cells / Dead_cells % | same (gating section) | same | Image only (raw FCS not distributed); gating documented |
 | (not in current image) | Expected vs measured % live / % dead | same ("Expected vs measured viability") | values typed into the Rmd | Reproducible |
+
+## Per-event data (in place of the raw FCS files)
+`data/events/<FCS name>.csv.gz` has one row per recorded event, with columns `PI` (YG4-A), `SYTO9` (B12-A) and `population` (`not_Cells`, `Cells_not_single`, `Single_ungated`, `Live_cells`, `Dead_cells` or `Live_and_Dead`, from the saved gatingTemplates (Cells and Single_cells from v1, Live_cells and Dead_cells from v2, as in the source notebook) in `data/`). Values are raw instrument units, rounded to integers. `data/events/gate_counts.csv` has one row per FCS file: event counts per gate, Live and Dead % of single cells, and viability = Live / (Live + Dead). Both are written by `flow_cytometry_export/export_PI_SYTO9_events.R`; the format is described in [`flow_cytometry_export/README.md`](../flow_cytometry_export/README.md).
+
+- **Published percentages are not reproduced.** With the saved templates, Live_cells is 80.37 / 52.42 / 0.00 / 91.45 / 59.75 / 4.41 % of single cells (panels A–F). The figure prints 91.62 / 54.30 / 0.03 / 95.53 / 49.32 / 9.53 %. The published gates were drawn interactively and not saved (see the Gating templates note). `gate_counts.csv` records the difference for each panel.
+- The PI/SYTO9 values themselves are complete, so the figure can be re-gated from them. The re-gated version (`Supplementary_Figure_15_regated.R`) writes its counts and gate vertices to `output/Supplementary_Figure_15_regated_gate_counts.csv` and `output/Supplementary_Figure_15_regated_gate_vertices.csv`.
 
 ## How to run
 From this folder: `Rscript -e 'rmarkdown::render("Supplementary_Figure_15_heat_killing_viability_controls.Rmd")'`. Outputs go to `output/`.

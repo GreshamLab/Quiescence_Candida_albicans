@@ -24,6 +24,11 @@ and support the selection of the samples used for quantification in Figure 6A.
 | A–D | Exponential (untreated, rich media): WT (SC5314), *nrg1*Δ, *ndt80*Δ, *stp4*Δ; PI and SYTO9 histograms + one 2D plot per replicate | `Supplementary_Figure_22_Figure6A_PI_SYTO9_gating.Rmd` | `data/Figure_6A_samples.csv`, `data/cytek_gating_OzanImir_20260809_v1.csv`, FCS | Reproducible (FCS required) |
 | E–H | Quiescent (Day 3, rich media): WT (SC5314), *nrg1*Δ, *ndt80*Δ, *stp4*Δ; PI and SYTO9 histograms + one 2D plot per replicate | same | `data/Figure_6A_samples.csv`, `data/cytek_gating_OzanImir_20260401_v1.csv`, FCS | Reproducible (FCS required) |
 
+## Per-event data (in place of the raw FCS files)
+`data/events/<FCS name>.csv.gz` has one row per recorded event, with columns `PI` (YG4-A), `SYTO9` (B7-A for the exponential samples, B3-A for the quiescent samples) and `population` (`not_Cells`, `Cells_not_single`, `Single_ungated`, `Live_cells`, `Dead_cells` or `Live_and_Dead`, from the saved gatingTemplates in `data/`). Values are raw instrument units, rounded to integers. `data/events/gate_counts.csv` has one row per FCS file: event counts per gate, Live and Dead % of single cells, and viability = Live / (Live + Dead). Both are written by `flow_cytometry_export/export_PI_SYTO9_events.R`; the format is described in [`flow_cytometry_export/README.md`](../flow_cytometry_export/README.md).
+
+All 24 recomputed Live/Dead counts are identical to the saved counts in `data/Figure_6A_samples.csv`. The `population` labels therefore reproduce Figure 6A and the 2D plots of this figure.
+
 ## How to run
 From this folder: `Rscript -e 'rmarkdown::render("Supplementary_Figure_22_Figure6A_PI_SYTO9_gating.Rmd", output_dir = "output")'`.
 Set `params$fcs_root` to the `Cytek Flow Cytometry` data folder. The default is `/scratch/obi203/data/Cytek Flow Cytometry`.

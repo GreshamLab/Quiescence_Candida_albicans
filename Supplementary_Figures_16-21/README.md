@@ -1,6 +1,6 @@
 # Supplementary Figures 16–21. Cell viability quantification to validate accuracy of PI/SYTO9 staining quantification with antifungal-exposed proliferative and quiescent cells
 
-**Status:** Image only (raw FCS not distributed); gating documented
+**Status:** Images as published (raw FCS not distributed). The gated Live/Dead % for every panel and the per-event PI/SYTO9 data are in `data/events/`.
 
 ![Supplementary Figure 16](Supplementary_Figure_16.png)
 ![Supplementary Figure 17](Supplementary_Figure_17.png)
@@ -90,6 +90,18 @@ All panels are PI histograms, SYTO9 histograms and gated PI × SYTO9 scatter plo
 
 The right-hand scatter panels correspond to the source `plots/PI_SYTO9_gating_<FCS name>.png` files.
 
+## Per-event data (in place of the raw FCS files)
+`data/events/<FCS name>.csv.gz` has one row per recorded event, with columns `PI` (YG4-A), `SYTO9` (B12-A) and `population` (`not_Cells`, `Cells_not_single`, `Single_ungated`, `Live_cells`, `Dead_cells` or `Live_and_Dead`, from the saved gatingTemplates in `data/`). Values are raw instrument units, rounded to integers. `data/events/gate_counts.csv` has one row per FCS file: event counts per gate, Live and Dead % of single cells, and viability = Live / (Live + Dead). Both are written by `flow_cytometry_export/export_PI_SYTO9_events.R`; the format is described in [`flow_cytometry_export/README.md`](../flow_cytometry_export/README.md).
+
+- **Files:** 38 FCS files. 24 are Strain1 (SC5314) caspofungin and micafungin, exponential and quiescent, from `Casp_Mica/cytek_gating_OzanImir_20250911_v1.csv`. 14 are amphotericin B, from `AmpB/cytek_gating_OzanImir_20251009_v2.csv`.
+- **Figure and panel columns:** `figure` and `panel` in `gate_counts.csv` give the figure and panel letter of each file. Panels run from untreated to the highest dose.
+- **Live/Dead overlap:** the amphotericin B Live and Dead polygons overlap. Events inside both are labelled `Live_and_Dead` and counted in both gates, as CytoExploreR does.
+- **Checks against the printed percentages:**
+  - Supplementary Figure 16, panels D–F: identical.
+  - Supplementary Figure 16, panels A–C: within 0.14 percentage points. The plotted gates were probably adjusted slightly after the template was saved.
+  - Supplementary Figure 18, all panels: within 0.22 percentage points.
+  - Supplementary Figures 17 and 19–21: not compared.
+
 ## How to run
 From this folder:
 `Rscript -e 'rmarkdown::render("Supplementary_Figures_16-21_antifungal_PI_SYTO9_gating.Rmd", params = list(experiment = "Casp_Mica"))'`
@@ -101,5 +113,5 @@ Required packages: rmarkdown. The gating section needs CytoExploreR, flowCore, f
 - **AmpB provenance.** The source is `Data_Analysis/Cytek Flow Cytometry/X FINISHED -- AmpB_LabStrain_NewRange/FCS_Analysis.Rmd` (`version_name = "OzanImir_20251009_v2"`, 7 rows per page, sample order reversed). That folder has no `Vignette-Experiment-Details.csv`. The shipped files are `161025-Experiment-Details.csv` (FCS names only, without strain/dose/growth columns; the sample-sheet merge was commented out in the source) and `161025-Experiment-Markers.csv`, which also marks B7-A. The folder's `sample_sheet_vignette_simple.csv` is a copy of the Casp_Mica sheet and does not describe this experiment, so it is not shipped.
 - **Code changes from the source.** The two source Rmds differed only in version name, rows per page and reversed order, so they are merged into one Rmd with a `params$experiment` switch. The Rmd uses relative paths (no `root.dir`). Interactive `cyto_gate_draw()` calls are replaced by `cyto_gatingTemplate_apply()` with the shipped templates.
 - **Assumed sample order.** The mapping assumes the gating-set sample order equals the row order of the experiment details file. For AmpB, that order (20, 10, 1, 0.1, 0.01, 0.001 µg/mL, Untreated) is not alphabetical.
-- **No gated summary tables.** No per-sample gated summary table (Live/Dead %) exists for these experiments. The source `.nb.html` files have no chunk outputs. The percentages appear only in the scatter-plot images.
+- **Gated summary table.** The source notebooks saved no per-sample Live/Dead table; the percentages appeared only in the scatter-plot images. `data/events/gate_counts.csv` now provides it, recomputed from the FCS files with the saved templates (see "Per-event data").
 - **Raw FCS location.** The raw FCS files remain in the source `FCS_files/` folders.

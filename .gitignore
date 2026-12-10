@@ -1,5 +1,8 @@
-# Rendered reports and generated outputs
-output/
+# Rendered reports and generated outputs. Result tables (CSV) in output/ are kept, except the
+# superseded Figure 6 drafts (v2-v9).
+**/output/*
+!**/output/*.csv
+Figure_6/output/Figure_6_v[2-9]_*.csv
 *.html
 !docs/index.html
 *.nb.html
