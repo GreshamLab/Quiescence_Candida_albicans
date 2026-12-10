@@ -209,7 +209,7 @@ because you already have an Org Package present in your working directory, and t
 
 # Keep the code below in order to install the created OrgDB package, DO NOT COMMENT OUT BELOW!!!
 # Install the Candida albicans OrgDB package as a local package before loading it to your local environment
-install.packages("./org.Calbicans.eg.db", type = "source", repos=NULL)
+# install.packages("./org.Calbicans.eg.db", type = "source", repos=NULL)  # already installed
 ```
 
 # STEP 4: Prepare the packages, directories and DESeq2 lists for Overrepresentation Analysis
@@ -232,7 +232,7 @@ We use the following packages in the over-representation analysis:
 
 ```{r, message=F, warning=F}
 # Indicate the filepaths for the subdirectories
-data_filepath <- "data/"
+data_filepath <- "../Figure_4/"  # cluster gene files and DESeq2 results are outputs of dimension_reduction_media-effect.Rmd
 geneset_filepath <- paste0(data_filepath, "time_72_vs_2_results.csv")
 
 # Install the two commented out packages only once if you haven't installed them before, then comment out

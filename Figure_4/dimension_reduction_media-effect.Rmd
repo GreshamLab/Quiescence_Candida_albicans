@@ -515,7 +515,7 @@ final_heatmap <- pheatmap(
   show_colnames = TRUE,
   cluster_cols = FALSE, 
   clustering_method = "complete",
-  annotation_row = cluster_annotation,  # Add cluster annotation
+  annotation_row = ann_row,  # Add cluster annotation
   annotation_colors = ann_colors,  # Assign colors to clusters
   labels_col = timepoints,  # Update column labels to only show time points
   gaps_row = halfway_index  # Insert a gap to separate YPD and C-Lim
@@ -582,10 +582,11 @@ The goal of the visualization is to create a heatmap where at each time point, w
 library(pheatmap)
 # Create a matrix of log2 fold changes for the heatmap
 log2FC_matrix <- reshape2::dcast(combined_results, Locus ~ time, value.var = "log2FoldChange")
+locus_names <- log2FC_matrix$Locus  # save before dropping the column
 log2FC_matrix <- as.matrix(log2FC_matrix[,-1])  # Remove the Locus column for clustering
-log2FC_matrix <- log2FC_matrix[complete.cases(log2FC_matrix), ]
-# Set row names to Locus
-rownames(log2FC_matrix) <- combined_results$Locus[!duplicated(combined_results$Locus)]
+complete_rows <- complete.cases(log2FC_matrix)
+log2FC_matrix <- log2FC_matrix[complete_rows, ]
+rownames(log2FC_matrix) <- locus_names[complete_rows]  # match same NA filter
 # Perform hierarchical clustering
 hc <- hclust(dist(log2FC_matrix), method = "complete")
 # Plot the dendrogram
