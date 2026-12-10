@@ -16,8 +16,7 @@ viability panels use the same FCS files as Supplementary Figures 22–24.
 Browse the wild-type time course (YPD and carbon-limited, 2–72 h) and the transcription factor
 knockout (*ndt80Δ*, *nrg1Δ*, *stp4Δ*) RNA-seq data in the browser, with no installation:
 
-**[Open the explorer embedded in this repository's site](https://greshamlab.github.io/Quiescence_Candida_albicans/)**
- · [open the app directly](https://shiny.bio.nyu.edu/obi203/CalbicansGeneExplorer/)
+**[Open the app directly](https://shiny.bio.nyu.edu/obi203/CalbicansGeneExplorer/)**
 
 | Tab | What it shows |
 |---|---|
