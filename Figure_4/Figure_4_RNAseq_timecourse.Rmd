@@ -214,7 +214,7 @@ ht <- Heatmap(
     show_annotation_name = FALSE, simple_anno_size = unit(3, "mm")),
   heatmap_legend_param = list(title = expression(log[2]*FC~vs~2~h), direction = "vertical",
                               legend_height = unit(40, "mm"), title_gp = gpar(fontsize = 11, fontface = "bold")),
-  border = TRUE, use_raster = TRUE, raster_quality = 4
+  border = TRUE, use_raster = FALSE  # raster disabled: requires X11/cairo unavailable in batch mode on macOS
 )
 ht_draw <- draw(ht, heatmap_legend_side = "left", padding = unit(c(2, 2, 2, 28), "mm"))
 # The slice titles assume the slices follow the dendrogram order; check that they do
