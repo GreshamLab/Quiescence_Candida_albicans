@@ -34,10 +34,10 @@ if (!dir.exists("data")) {
 data_dir <- file.path("data", "RNASeq_Candida")
 
 # Declare the file path to the gene expression matrix file
-data_file <- file.path("RNASeq_Candida_data.csv")
+data_file <- file.path("data", "RNASeq_Candida_data.csv")
 
 # Declare the file path to the metadata file
-metadata_file <- file.path("RNASeq_Candida_meta.csv")
+metadata_file <- file.path("data", "RNASeq_Candida_meta.csv")
 
 ```
 
