@@ -1,0 +1,85 @@
+gene_set,test,cluster_label,overlap,set_size_in_universe,cluster_size,universe,expected,odds_ratio,p,padj_BH
+Any of the 3 drugs,Cluster 1,Ribosome biogenesis & rRNA processing,2,214,309,6128,10.790796,0.1723,0.999838,1.0
+Any of the 3 drugs,Cluster 2,DNA replication & cell cycle,23,214,753,6128,26.296018,0.855139,0.786957,1.0
+Any of the 3 drugs,Cluster 3,Translation & amino acid biosynthesis,44,214,1068,6128,37.296345,1.235983,0.128516,0.592006
+Any of the 3 drugs,Cluster 4,Golgi vesicle transport & ATP synthesis,23,214,673,6128,23.502285,0.975207,0.578114,1.0
+Any of the 3 drugs,Cluster 5,Pheromone response & meiosis,21,214,724,6128,25.28329,0.806543,0.849414,1.0
+Any of the 3 drugs,Cluster 6,Peroxisome & vacuole organization,30,214,962,6128,33.594648,0.871548,0.780924,1.0
+Any of the 3 drugs,Cluster 7,Small molecule & organic acid catabolism,20,214,593,6128,20.708551,0.96094,0.601364,1.0
+Any of the 3 drugs,Cluster 8,"Transport, cell adhesion & biofilm formation",51,214,1046,6128,36.528068,1.546808,0.00632,0.132717
+Any of the 3 drugs,Quiescence clusters 6-8 combined,,101,214,2601,6128,90.831266,1.220581,0.087094,0.578268
+Any of the 3 drugs,Up at 72 h vs 2 h (Rich),,49,215,1639,6161,57.196072,0.808684,0.915782,1.0
+Any of the 3 drugs,Up at 72 h vs 2 h (Minimal),,85,215,2281,6161,79.599903,1.116541,0.239695,0.778561
+Any of the 3 drugs,"Up at 24, 48 or 72 h vs 2 h (Rich)",,91,215,2608,6161,91.011199,0.999779,0.527294,1.0
+Any (high-confidence),Cluster 1,Ribosome biogenesis & rRNA processing,0,166,309,6128,8.370431,0.0,1.0,1.0
+Any (high-confidence),Cluster 2,DNA replication & cell cycle,13,166,753,6128,20.397846,0.599594,0.976465,1.0
+Any (high-confidence),Cluster 3,Translation & amino acid biosynthesis,34,166,1068,6128,28.930809,1.227595,0.170941,0.650402
+Any (high-confidence),Cluster 4,Golgi vesicle transport & ATP synthesis,17,166,673,6128,18.230744,0.922839,0.659022,1.0
+Any (high-confidence),Cluster 5,Pheromone response & meiosis,16,166,724,6128,19.612272,0.791563,0.842288,1.0
+Any (high-confidence),Cluster 6,Peroxisome & vacuole organization,25,166,962,6128,26.059399,0.950862,0.624053,1.0
+Any (high-confidence),Cluster 7,Small molecule & organic acid catabolism,14,166,593,6128,16.063642,0.856309,0.746607,1.0
+Any (high-confidence),Cluster 8,"Transport, cell adhesion & biofilm formation",47,166,1046,6128,28.334856,1.962139,0.000176,0.01476
+Any (high-confidence),Quiescence clusters 6-8 combined,,86,166,2601,6128,70.457898,1.47337,0.0086,0.144483
+Any (high-confidence),Up at 72 h vs 2 h (Rich),,41,167,1639,6161,44.426716,0.895147,0.754975,1.0
+Any (high-confidence),Up at 72 h vs 2 h (Minimal),,70,167,2281,6161,61.828762,1.234735,0.106905,0.578268
+Any (high-confidence),"Up at 24, 48 or 72 h vs 2 h (Rich)",,77,167,2608,6161,70.69242,1.1706,0.178086,0.650402
+Echinocandin (casp/mica),Cluster 1,Ribosome biogenesis & rRNA processing,0,155,309,6128,7.815764,0.0,1.0,1.0
+Echinocandin (casp/mica),Cluster 2,DNA replication & cell cycle,19,155,753,6128,19.046181,0.997165,0.542173,1.0
+Echinocandin (casp/mica),Cluster 3,Translation & amino acid biosynthesis,31,155,1068,6128,27.013708,1.189971,0.224381,0.778561
+Echinocandin (casp/mica),Cluster 4,Golgi vesicle transport & ATP synthesis,16,155,673,6128,17.022683,0.931375,0.643703,1.0
+Echinocandin (casp/mica),Cluster 5,Pheromone response & meiosis,15,155,724,6128,18.312663,0.795487,0.831392,1.0
+Echinocandin (casp/mica),Cluster 6,Peroxisome & vacuole organization,22,155,962,6128,24.332572,0.885666,0.7319,1.0
+Echinocandin (casp/mica),Cluster 7,Small molecule & organic acid catabolism,9,155,593,6128,14.999184,0.568833,0.970569,1.0
+Echinocandin (casp/mica),Cluster 8,"Transport, cell adhesion & biofilm formation",43,155,1046,6128,26.457245,1.902418,0.000528,0.022175
+Echinocandin (casp/mica),Quiescence clusters 6-8 combined,,74,155,2601,6128,65.789001,1.245824,0.102523,0.578268
+Echinocandin (casp/mica),Up at 72 h vs 2 h (Rich),,31,156,1639,6161,41.500406,0.678144,0.980701,1.0
+Echinocandin (casp/mica),Up at 72 h vs 2 h (Minimal),,65,156,2281,6161,57.756208,1.221313,0.12904,0.592006
+Echinocandin (casp/mica),"Up at 24, 48 or 72 h vs 2 h (Rich)",,67,156,2608,6161,66.036033,1.026261,0.468084,1.0
+Caspofungin,Cluster 1,Ribosome biogenesis & rRNA processing,0,151,309,6128,7.614067,0.0,1.0,1.0
+Caspofungin,Cluster 2,DNA replication & cell cycle,19,151,753,6128,18.554667,1.028167,0.493415,1.0
+Caspofungin,Cluster 3,Translation & amino acid biosynthesis,30,151,1068,6128,26.31658,1.179716,0.240983,0.778561
+Caspofungin,Cluster 4,Golgi vesicle transport & ATP synthesis,16,151,673,6128,16.583388,0.959693,0.600596,1.0
+Caspofungin,Cluster 5,Pheromone response & meiosis,15,151,724,6128,17.840078,0.819506,0.800821,1.0
+Caspofungin,Cluster 6,Peroxisome & vacuole organization,22,151,962,6128,23.704634,0.913855,0.684522,1.0
+Caspofungin,Cluster 7,Small molecule & organic acid catabolism,8,151,593,6128,14.612108,0.515642,0.983097,1.0
+Caspofungin,Cluster 8,"Transport, cell adhesion & biofilm formation",41,151,1046,6128,25.774478,1.84398,0.001123,0.031439
+Caspofungin,Quiescence clusters 6-8 combined,,71,151,2601,6128,64.091221,1.209175,0.142764,0.599608
+Caspofungin,Up at 72 h vs 2 h (Rich),,30,152,1639,6161,40.436293,0.672447,0.981422,1.0
+Caspofungin,Up at 72 h vs 2 h (Minimal),,64,152,2281,6161,56.27528,1.243941,0.110146,0.578268
+Caspofungin,"Up at 24, 48 or 72 h vs 2 h (Rich)",,65,152,2608,6161,64.342801,1.018301,0.487967,1.0
+Micafungin,Cluster 1,Ribosome biogenesis & rRNA processing,0,13,309,6128,0.655516,0.0,1.0,1.0
+Micafungin,Cluster 2,DNA replication & cell cycle,0,13,753,6128,1.597422,0.0,1.0,1.0
+Micafungin,Cluster 3,Translation & amino acid biosynthesis,4,13,1068,6128,2.265666,2.109858,0.177941,0.650402
+Micafungin,Cluster 4,Golgi vesicle transport & ATP synthesis,2,13,673,6128,1.427709,1.475139,0.426266,1.0
+Micafungin,Cluster 5,Pheromone response & meiosis,0,13,724,6128,1.535901,0.0,1.0,1.0
+Micafungin,Cluster 6,Peroxisome & vacuole organization,1,13,962,6128,2.040796,0.44693,0.891649,1.0
+Micafungin,Cluster 7,Small molecule & organic acid catabolism,1,13,593,6128,1.257996,0.777449,0.734055,1.0
+Micafungin,Cluster 8,"Transport, cell adhesion & biofilm formation",5,13,1046,6128,2.218995,3.04635,0.055743,0.468245
+Micafungin,Quiescence clusters 6-8 combined,,7,13,2601,6128,5.517787,1.58359,0.288017,0.864052
+Micafungin,Up at 72 h vs 2 h (Rich),,4,13,1639,6161,3.458367,1.226775,0.469436,1.0
+Micafungin,Up at 72 h vs 2 h (Minimal),,4,13,2281,6161,4.813017,0.755575,0.770581,1.0
+Micafungin,"Up at 24, 48 or 72 h vs 2 h (Rich)",,6,13,2608,6161,5.503003,1.168112,0.49477,1.0
+Amphotericin B,Cluster 1,Ribosome biogenesis & rRNA processing,2,72,309,6128,3.630548,0.53504,0.885181,1.0
+Amphotericin B,Cluster 2,DNA replication & cell cycle,5,72,753,6128,8.847258,0.529571,0.951539,1.0
+Amphotericin B,Cluster 3,Translation & amino acid biosynthesis,13,72,1068,6128,12.548303,1.044469,0.492647,1.0
+Amphotericin B,Cluster 4,Golgi vesicle transport & ATP synthesis,8,72,673,6128,7.907311,1.013346,0.542231,1.0
+Amphotericin B,Cluster 5,Pheromone response & meiosis,7,72,724,6128,8.506527,0.80191,0.762808,1.0
+Amphotericin B,Cluster 6,Peroxisome & vacuole organization,12,72,962,6128,11.302872,1.074947,0.459878,1.0
+Amphotericin B,Cluster 7,Small molecule & organic acid catabolism,12,72,593,6128,6.967363,1.884682,0.042051,0.441534
+Amphotericin B,Cluster 8,"Transport, cell adhesion & biofilm formation",13,72,1046,6128,12.289817,1.071406,0.460144,1.0
+Amphotericin B,Quiescence clusters 6-8 combined,,37,72,2601,6128,30.560052,1.439759,0.077745,0.578268
+Amphotericin B,Up at 72 h vs 2 h (Rich),,21,73,1639,6161,19.420062,1.115694,0.379755,1.0
+Amphotericin B,Up at 72 h vs 2 h (Minimal),,28,73,2281,6161,27.026944,1.059131,0.450089,1.0
+Amphotericin B,"Up at 24, 48 or 72 h vs 2 h (Rich)",,34,73,2608,6161,30.901477,1.190166,0.266808,0.830068
+Echinocandin + AmpB,Cluster 1,Ribosome biogenesis & rRNA processing,0,13,309,6128,0.655516,0.0,1.0,1.0
+Echinocandin + AmpB,Cluster 2,DNA replication & cell cycle,1,13,753,6128,1.597422,0.594304,0.818448,1.0
+Echinocandin + AmpB,Cluster 3,Translation & amino acid biosynthesis,0,13,1068,6128,2.265666,0.0,1.0,1.0
+Echinocandin + AmpB,Cluster 4,Golgi vesicle transport & ATP synthesis,1,13,673,6128,1.427709,0.674975,0.779958,1.0
+Echinocandin + AmpB,Cluster 5,Pheromone response & meiosis,1,13,724,6128,1.535901,0.621485,0.805278,1.0
+Echinocandin + AmpB,Cluster 6,Peroxisome & vacuole organization,4,13,962,6128,2.040796,2.392484,0.133906,0.592006
+Echinocandin + AmpB,Cluster 7,Small molecule & organic acid catabolism,1,13,593,6128,1.257996,0.777449,0.734055,1.0
+Echinocandin + AmpB,Cluster 8,"Transport, cell adhesion & biofilm formation",5,13,1046,6128,2.218995,3.04635,0.055743,0.468245
+Echinocandin + AmpB,Quiescence clusters 6-8 combined,,10,13,2601,6128,5.517787,4.533642,0.012621,0.176701
+Echinocandin + AmpB,Up at 72 h vs 2 h (Rich),,3,14,1639,6161,3.724395,0.752,0.762904,1.0
+Echinocandin + AmpB,Up at 72 h vs 2 h (Minimal),,8,14,2281,6161,5.183249,2.272474,0.101311,0.578268
+Echinocandin + AmpB,"Up at 24, 48 or 72 h vs 2 h (Rich)",,10,14,2608,6161,5.926311,3.415127,0.026897,0.322766

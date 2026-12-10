@@ -35,9 +35,8 @@ out_path <- function(...) file.path(params$out_dir, ...)
 **Supplementary Figure 8. Expression of *NRG1*, *STP4* and *NDT80* over the time course in rich and minimal medium.**
 DESeq2-normalized counts (+1, log~10~ scale) of the transcription factor genes *NRG1*, *STP4* and *NDT80*
 (knocked out in Figure 6) in wild-type SC5314 grown in rich (YPD) or carbon-limited minimal medium. Points
-are biological replicates; lines join the mean of the log-scaled values at each time point. Time is on a
-log~2~ scale. The shaded area marks the quiescent phase (`r params$late_time`–72 h). Triangles are the
-additional rich 72 h libraries from a second sequencing run (HJT3JDRX7), which have low mRNA depth. The
+are biological replicates; lines join the mean of the log-scaled values at each time point. Time points are
+evenly spaced on the x axis (not to scale). The shaded area marks the quiescent phase (`r params$late_time`–72 h). The
 temporal cluster of each gene (Supplementary Figure 9, Figure 4B) is given under its name.
 
 ## Input data
@@ -49,7 +48,7 @@ restyled and restricted to the three transcription factors knocked out in Figure
 
 | File | Description |
 |---|---|
-| `normalized_counts.csv.gz` | DESeq2 size-factor-normalized counts, 46 libraries (WT, rich and minimal, 2–72 h) |
+| `normalized_counts.csv.gz` | DESeq2 size-factor-normalized counts, 46 libraries (WT, rich and minimal, 2–72 h); the 3 HJT3JDRX7 libraries are not plotted |
 | `timecourse_gene_clusters.csv` | Temporal cluster and LRT results of the time-responsive genes |
 
 ```{r load}
@@ -57,14 +56,16 @@ nc <- fread(data_path("normalized_counts.csv.gz"), data.table = FALSE)
 nmat <- as.matrix(nc[, -1]); rownames(nmat) <- nc[[1]]
 clusters <- fread(data_path("timecourse_gene_clusters.csv"))
 
-# Sample annotation, parsed from the library names as in the analysis.
-# CandidaTFKO5_WT_72h-* are the Rich 72 h libraries from run HJT3JDRX7.
+# CandidaTFKO5_WT_72h-* are three extra Rich 72 h libraries from a second run (HJT3JDRX7). They are
+# ~99% rRNA (low mRNA depth, noisy normalized counts), so they are left out of this figure.
 new_run <- grepl("^CandidaTFKO5_WT_72h", colnames(nmat))
+nmat <- nmat[, !new_run]
+
+# Sample annotation, parsed from the library names as in the analysis.
 samples <- data.table(
   sample = colnames(nmat),
   medium = ifelse(grepl("^WT_C_", colnames(nmat)), "Minimal", "Rich"),
-  time = ifelse(new_run, 72L, as.integer(sub("^WT_[YC]_(\\d+)-\\d$", "\\1", colnames(nmat)))),
-  batch = ifelse(new_run, "HJT3JDRX7", "prior"))
+  time = as.integer(sub("^WT_[YC]_(\\d+)-\\d$", "\\1", colnames(nmat))))
 times <- sort(unique(samples$time))
 samples[, .N, by = .(medium, time)][order(medium, time)]
 ```
@@ -97,18 +98,17 @@ strip_label <- function(g) {
 goi_row <- function(genes) {
   d <- expr[gene %in% genes]
   d[, `:=`(facet = factor(strip_label(gene), levels = strip_label(genes)),
-           medium = factor(medium, levels = names(medium_cols)))]
-  ggplot(d, aes(time, count + 1, colour = medium)) +
-    # shade from midway (log scale) between the last proliferative and the first quiescent time point;
+           medium = factor(medium, levels = names(medium_cols)),
+           tpos = match(time, times))]  # evenly spaced x position of each time point
+  ggplot(d, aes(tpos, count + 1, colour = medium)) +
+    # shade from midway between the last proliferative and the first quiescent time point;
     # ymin = 0 becomes -Inf on the log10 axis
-    annotate("rect", xmin = sqrt(params$late_time * max(times[times < params$late_time])), xmax = Inf,
+    annotate("rect", xmin = match(params$late_time, times) - 0.5, xmax = Inf,
              ymin = 0, ymax = Inf, fill = "grey92") +
     stat_summary(aes(group = medium), fun = mean, geom = "line", linewidth = 0.8) +
-    geom_point(aes(shape = batch), size = 1.7, alpha = 0.8,
-               position = position_dodge(width = 0.12)) +
+    geom_point(size = 1.7, alpha = 0.8, position = position_dodge(width = 0.12)) +
     scale_colour_manual(values = medium_cols, name = "Medium") +
-    scale_shape_manual(values = c(prior = 16, HJT3JDRX7 = 2), guide = "none") +
-    scale_x_continuous(trans = "log2", breaks = times) +
+    scale_x_continuous(breaks = seq_along(times), labels = times) +
     scale_y_log10(labels = scales::label_number(scale_cut = scales::cut_short_scale())) +
     facet_wrap(~ facet, nrow = 1, scales = "free_y") +
     labs(x = "Time (h)", y = "Normalized count + 1") +

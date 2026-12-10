@@ -3,6 +3,9 @@
 **/output/*
 !**/output/*.csv
 Figure_6/output/Figure_6_v[2-9]_*.csv
+# Figure images that the READMEs display from output/
+!Supplementary_Figure_2[2-4]/output/Supplementary_Figure_2[2-4].png
+!Figure_TFBS_motif_enrichment/output/Figure_TFBS_draft_v1.png
 *.html
 !docs/index.html
 *.nb.html
